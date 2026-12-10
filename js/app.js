@@ -333,7 +333,7 @@ function viewProduct(code) {
           <div style="min-width:0">
             <h1 class="prod-name">${esc(title)}</h1>
             ${product.brand ? `<p class="prod-brand">${esc(product.brand)}</p>` : ''}
-            ${product.quantity ? `<p class="prod-brand">${esc(t('product.quantity'))}: <bdi>${esc(product.quantity)}</bdi></p>` : ''}
+            ${product.quantity ? `<p class="prod-brand"><span dir="rtl">${esc(t('product.quantity'))}:&nbsp;</span><bdi dir="ltr">${esc(product.quantity)}</bdi></p>` : ''}
             <div class="prod-meta">${esc(product.code)}</div>
           </div>
         </div>
