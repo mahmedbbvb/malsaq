@@ -327,7 +327,7 @@ function viewProduct(code) {
         <div class="prod-head">
           <div class="prod-thumb">
             ${product.image
-              ? `<img src="${esc(product.image)}" alt="${esc(title)}" loading="lazy" referrerpolicy="no-referrer">`
+              ? `<img src="${esc(product.image)}" alt="${esc(title)}" decoding="async" referrerpolicy="no-referrer">`
               : icon('box')}
           </div>
           <div style="min-width:0">

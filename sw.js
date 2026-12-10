@@ -1,7 +1,7 @@
 // Caches the app shell so the interface opens without a connection.
 // API calls always go to the network: product and recipe data must be current.
 
-const CACHE = 'malsaq-shell-v1';
+const CACHE = 'malsaq-shell-v2';
 const SHELL = [
   './',
   'index.html',
@@ -41,25 +41,24 @@ self.addEventListener('fetch', (event) => {
   if (isApi) return; // straight to the network
 
   if (!sameOrigin) {
-    // Fonts and images: cache-first so the shell stays usable offline.
+    // Fonts and product/recipe photos: cache-first, so a repeat view is instant.
     event.respondWith(
       caches.match(event.request).then((hit) => hit || fetch(event.request).then((res) => {
         const copy = res.clone();
         caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
         return res;
-      }).catch(() => hit))
+      }))
     );
     return;
   }
 
+  // The app itself: network-first, so a new version shows up straight away,
+  // with the cached copy as the offline fallback.
   event.respondWith(
-    caches.match(event.request).then((hit) => {
-      const network = fetch(event.request).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
-        return res;
-      }).catch(() => hit);
-      return hit || network;
-    })
+    fetch(event.request).then((res) => {
+      const copy = res.clone();
+      caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
+      return res;
+    }).catch(() => caches.match(event.request).then((hit) => hit || caches.match('index.html')))
   );
 });
