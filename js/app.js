@@ -371,6 +371,14 @@ function viewProduct(code) {
         <a class="btn btn-primary btn-block" href="#/scan">${esc(t('product.scanAgain'))}</a>
       </div>
     `;
+
+    const thumbImg = body.querySelector('.prod-thumb img');
+    if (thumbImg) {
+      thumbImg.addEventListener('error', () => {
+        const holder = thumbImg.parentNode;
+        holder.innerHTML = icon('box');
+      });
+    }
   }
 
   return { html, mount };
@@ -534,6 +542,11 @@ function viewRecipe(id) {
 
   async function mount(root) {
     const body = root.querySelector('#recipeBody');
+    function guardImages(scope) {
+      for (const img of scope.querySelectorAll('img')) {
+        img.addEventListener('error', () => { img.style.visibility = 'hidden'; });
+      }
+    }
     let meal;
     try {
       meal = await api.fetchMeal(id);
@@ -584,6 +597,7 @@ function viewRecipe(id) {
         <a class="link" href="https://www.themealdb.com/meal/${encodeURIComponent(meal.id)}" target="_blank" rel="noopener noreferrer">${esc(t('common.openLink'))}${icon('external')}</a>
       </div>
     `;
+    guardImages(body);
   }
 
   return { html, mount };
