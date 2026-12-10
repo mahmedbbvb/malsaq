@@ -31,11 +31,12 @@ export const STRINGS = {
     'scan.errInsecure': 'الكاميرا بتشتغل بس على رابط آمن (HTTPS).',
     'scan.errNoDevice': 'مفيش كاميرا متاحة على الجهاز ده.',
     'scan.errUnsupported': 'المتصفح ده مش بيدعم قراءة الباركود من الكاميرا. استخدم الصورة أو اكتب الرقم.',
-    'scan.tip': 'نصيحة: خلّي الباركود أفقي، وقرّب لـ ١٥ سم، ونوّر المكان.',
+    'scan.tip': 'نصيحة: خلّي الباركود أفقي، وقرّب لـ 15 سم، ونوّر المكان.',
 
     'product.nutriScore': 'التقييم الغذائي',
     'product.nutriScoreNone': 'مفيش تقييم غذائي مسجّل',
-    'product.per100': 'لكل ١٠٠ جرام',
+    'product.per100': 'لكل 100 جرام',
+    'product.nsHint': 'A أحسن تقييم، وE أوحش تقييم.',
     'product.sugar': 'السكر',
     'product.salt': 'الملح',
     'product.fat': 'الدهون',
@@ -43,7 +44,7 @@ export const STRINGS = {
     'product.levelLow': 'قليل',
     'product.levelMedium': 'متوسط',
     'product.levelHigh': 'عالي',
-    'product.levelsNote': 'التصنيف حسب حدود التغذية المرجعية المعروفة (UK FSA) لكل ١٠٠ جرام.',
+    'product.levelsNote': 'التصنيف حسب حدود التغذية المرجعية المعروفة (UK FSA) لكل 100 جرام.',
     'product.incompleteTitle': 'بيانات ناقصة',
     'product.incomplete': '{missing} من القيم الأربعة مش مسجّلة للمنتج ده في القاعدة، فسايبينها فاضية بدل ما نخمّنها.',
     'product.ingredients': 'المكوّنات',
@@ -125,6 +126,34 @@ export const STRINGS = {
     'area.Ukrainian': 'أوكراني',
     'area.Uruguayan': 'أوروجواي',
     'area.Vietnamese': 'فيتنامي',
+    'area.Saudi Arabian': 'سعودي',
+    'area.Syrian': 'سوري',
+    'area.Lebanese': 'لبناني',
+    'area.Algerian': 'جزائري',
+    'area.Bangladeshi': 'بنغلاديشي',
+    'area.Norwegian': 'نرويجي',
+    'area.Danish': 'دنماركي',
+    'area.German': 'ألماني',
+    'area.Australian': 'أسترالي',
+    'area.Belgian': 'بلجيكي',
+    'area.Cuban': 'كوبي',
+    'area.Finnish': 'فنلندي',
+    'area.Indonesian': 'إندونيسي',
+    'area.Nepalese': 'نيبالي',
+    'area.Singaporean': 'سنغافوري',
+    'area.Slovakian': 'سلوفاكي',
+    'area.Venezuelan': 'فنزويلي',
+    'area.Palestinian': 'فلسطيني',
+    'area.Jordanian': 'أردني',
+    'area.Iraqi': 'عراقي',
+    'area.Sudanese': 'سوداني',
+    'area.Libyan': 'ليبي',
+    'area.Yemeni': 'يمني',
+    'area.Kuwaiti': 'كويتي',
+    'area.Emirati': 'إماراتي',
+    'area.Bahraini': 'بحريني',
+    'area.Qatari': 'قطري',
+    'area.Omani': 'عماني',
   },
 
   en: {
@@ -162,6 +191,7 @@ export const STRINGS = {
     'product.nutriScore': 'Nutrition score',
     'product.nutriScoreNone': 'No nutrition score recorded',
     'product.per100': 'per 100 g',
+    'product.nsHint': 'A is the best grade, E the worst.',
     'product.sugar': 'Sugar',
     'product.salt': 'Salt',
     'product.fat': 'Fat',
@@ -251,6 +281,34 @@ export const STRINGS = {
     'area.Ukrainian': 'Ukrainian',
     'area.Uruguayan': 'Uruguayan',
     'area.Vietnamese': 'Vietnamese',
+    'area.Saudi Arabian': 'Saudi Arabian',
+    'area.Syrian': 'Syrian',
+    'area.Lebanese': 'Lebanese',
+    'area.Algerian': 'Algerian',
+    'area.Bangladeshi': 'Bangladeshi',
+    'area.Norwegian': 'Norwegian',
+    'area.Danish': 'Danish',
+    'area.German': 'German',
+    'area.Australian': 'Australian',
+    'area.Belgian': 'Belgian',
+    'area.Cuban': 'Cuban',
+    'area.Finnish': 'Finnish',
+    'area.Indonesian': 'Indonesian',
+    'area.Nepalese': 'Nepalese',
+    'area.Singaporean': 'Singaporean',
+    'area.Slovakian': 'Slovakian',
+    'area.Venezuelan': 'Venezuelan',
+    'area.Palestinian': 'Palestinian',
+    'area.Jordanian': 'Jordanian',
+    'area.Iraqi': 'Iraqi',
+    'area.Sudanese': 'Sudanese',
+    'area.Libyan': 'Libyan',
+    'area.Yemeni': 'Yemeni',
+    'area.Kuwaiti': 'Kuwaiti',
+    'area.Emirati': 'Emirati',
+    'area.Bahraini': 'Bahraini',
+    'area.Qatari': 'Qatari',
+    'area.Omani': 'Omani',
   },
 };
 
@@ -264,6 +322,20 @@ export function setLang(next) {
   root.lang = lang;
   root.dir = lang === 'ar' ? 'rtl' : 'ltr';
   return lang;
+}
+
+export function has(key) {
+  const table = STRINGS[lang] || STRINGS.ar;
+  return table[key] !== undefined;
+}
+
+// Look up a key, falling back to the source value (for example a cuisine name
+// the data has and the dictionary does not).
+export function tOr(key, fallback) {
+  const table = STRINGS[lang] || STRINGS.ar;
+  if (table[key] !== undefined) return table[key];
+  if (STRINGS.ar[key] !== undefined) return STRINGS.ar[key];
+  return fallback === undefined ? key : fallback;
 }
 
 export function t(key, vars) {

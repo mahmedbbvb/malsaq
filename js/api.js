@@ -171,3 +171,41 @@ export async function fetchMeal(id) {
     ingredients,
   };
 }
+
+const CACHE_KEY = 'malsaq.allmeals.v1';
+const CACHE_TTL = 12 * 60 * 60 * 1000;
+
+function readCache(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.at || Date.now() - parsed.at > CACHE_TTL) return null;
+    return parsed.items;
+  } catch (err) { return null; }
+}
+
+function writeCache(key, items) {
+  try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), items })); } catch (err) { /* ignore */ }
+}
+
+// The browse-everything list: the free API has no single "all meals" call, so the
+// categories are merged once and kept for half a day.
+export async function listAllMeals() {
+  const cached = readCache(CACHE_KEY);
+  if (cached && cached.length) return cached;
+  const results = await Promise.allSettled(CATEGORIES.map((c) => listByCategory(c)));
+  const seen = new Set();
+  const items = [];
+  for (const r of results) {
+    if (r.status !== 'fulfilled') continue;
+    for (const m of r.value) {
+      if (seen.has(m.id)) continue;
+      seen.add(m.id);
+      items.push(m);
+    }
+  }
+  if (!items.length) throw new Error('all categories failed');
+  writeCache(CACHE_KEY, items);
+  return items;
+}

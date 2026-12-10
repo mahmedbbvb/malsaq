@@ -1,4 +1,4 @@
-import { t, setLang, getLang, num } from './i18n.js';
+import { t, tOr, setLang, getLang, num } from './i18n.js';
 import { arabicGloss } from './glossary.js';
 import * as api from './api.js';
 import * as bc from './barcode.js';
@@ -128,6 +128,7 @@ function nutriScoreBlock(product) {
         <div class="ns-title">${esc(t('product.nutriScore'))}</div>
         <div class="ns-value">Nutri-Score ${grade.toUpperCase()}</div>
         <div class="ns-scale" role="img" aria-label="Nutri-Score ${grade.toUpperCase()}">${scale}</div>
+        <div class="note" style="margin-top:6px">${esc(t('product.nsHint'))}</div>
       </div>
     </div>
   </div>`;
@@ -332,7 +333,7 @@ function viewProduct(code) {
           <div style="min-width:0">
             <h1 class="prod-name">${esc(title)}</h1>
             ${product.brand ? `<p class="prod-brand">${esc(product.brand)}</p>` : ''}
-            ${product.quantity ? `<p class="prod-brand">${esc(t('product.quantity'))}: ${esc(product.quantity)}</p>` : ''}
+            ${product.quantity ? `<p class="prod-brand">${esc(t('product.quantity'))}: <bdi>${esc(product.quantity)}</bdi></p>` : ''}
             <div class="prod-meta">${esc(product.code)}</div>
           </div>
         </div>
@@ -387,8 +388,8 @@ const RECIPE_STATE = {
 };
 
 function recipeCard(item) {
-  const areaLabel = item.area ? t('area.' + item.area) : '';
-  const catLabel = item.category ? t('cat.' + item.category) : '';
+  const areaLabel = item.area ? tOr('area.' + item.area, item.area) : '';
+  const catLabel = item.category ? tOr('cat.' + item.category, item.category) : '';
   const meta = [areaLabel, catLabel].filter(Boolean).join(' · ');
   return `<a class="rcard" href="#/r/${encodeURIComponent(item.id)}">
     <div class="rcard-img">${item.thumb ? `<img src="${esc(item.thumb)}" alt="${esc(item.title)}" loading="lazy" referrerpolicy="no-referrer">` : ''}</div>
@@ -474,7 +475,7 @@ function viewRecipes() {
         } else if (RECIPE_STATE.category) {
           items = await api.listByCategory(RECIPE_STATE.category);
         } else {
-          items = await api.searchMeals('');
+          items = await api.listAllMeals();
           for (let i = items.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
             [items[i], items[j]] = [items[j], items[i]];
@@ -547,8 +548,8 @@ function viewRecipe(id) {
     }
 
     const facts = [];
-    if (meal.area) facts.push(`<span class="chip">${esc(t('area.' + meal.area))}</span>`);
-    if (meal.category) facts.push(`<span class="chip">${esc(t('cat.' + meal.category))}</span>`);
+    if (meal.area) facts.push(`<span class="chip">${esc(tOr('area.' + meal.area, meal.area))}</span>`);
+    if (meal.category) facts.push(`<span class="chip">${esc(tOr('cat.' + meal.category, meal.category))}</span>`);
 
     const ingredients = meal.ingredients.map((ing) => {
       const gloss = arabicGloss(ing.name);

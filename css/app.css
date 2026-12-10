@@ -817,7 +817,7 @@ html[dir="rtl"] .frame-box span:nth-child(4) { border-width: 0 0 3px 3px; border
   color: var(--brand);
   font-weight: 600;
   font-size: 12.5px;
-  margin-inline-start: auto;
+  margin-inline-start: 6px;
   white-space: nowrap;
 }
 
