@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ملصق — امسح واعرف</title>
+<meta name="description" content="امسح باركود أي منتج واعرف السكر والملح والدهون، واكتشف وصفات أكل.">
+<meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1512" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ملصق">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="app-head">
+    <a class="brand" href="#/" aria-label="ملصق">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 8V6a2 2 0 0 1 2-2h2M20 8V6a2 2 0 0 0-2-2h-2M4 16v2a2 2 0 0 0 2 2h2M20 16v2a2 2 0 0 1-2 2h-2"/>
+          <path d="M7.5 12h9"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name" id="brandName">ملصق</span>
+        <span class="brand-tag" id="brandTag"></span>
+      </span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="اللغة">
+      <button type="button" data-lang="ar" class="lang-btn is-on" aria-pressed="true">ع</button>
+      <button type="button" data-lang="en" class="lang-btn" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main class="app-main" id="view" tabindex="-1"></main>
+
+  <nav class="tabbar" aria-label="الأقسام">
+    <a class="tab" href="#/scan" data-tab="scan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 8V6a2 2 0 0 1 2-2h2M20 8V6a2 2 0 0 0-2-2h-2M4 16v2a2 2 0 0 0 2 2h2M20 16v2a2 2 0 0 1-2 2h-2"/>
+        <path d="M8 7v10M11 7v10M14.5 7v10M17 7v10"/>
+      </svg>
+      <span data-i18n="nav.scan"></span>
+    </a>
+    <a class="tab" href="#/recipes" data-tab="recipes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 3v8a3 3 0 0 0 6 0V3M8 11v10"/>
+        <path d="M16 3c-1.6 1.2-2.4 3-2.4 5.2 0 1.7.9 2.8 2.4 3.3V21"/>
+      </svg>
+      <span data-i18n="nav.recipes"></span>
+    </a>
+  </nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
