@@ -184,16 +184,18 @@ function normalise(name) {
 }
 
 // Longest phrase wins, so "olive oil" is not matched as "oil".
+const ENTRIES = Object.keys(GLOSSARY)
+  .map((key) => ({ norm: normalise(key), gloss: GLOSSARY[key] }))
+  .filter((entry) => entry.norm)
+  .sort((a, b) => b.norm.length - a.norm.length);
+
 export function arabicGloss(name) {
   const n = normalise(name);
   if (!n) return '';
   if (GLOSSARY[n]) return GLOSSARY[n];
-  let best = '';
-  let bestLen = 0;
-  for (const key of Object.keys(GLOSSARY)) {
-    if (key.length < bestLen) continue;
-    const re = new RegExp('(^|\\s)' + key.replace(/ /g, '\\s+') + '($|\\s)');
-    if (re.test(n)) { best = GLOSSARY[key]; bestLen = key.length; }
+  for (const entry of ENTRIES) {
+    const re = new RegExp('(^|\\s)' + entry.norm.replace(/ /g, '\\s+') + '($|\\s)');
+    if (re.test(n)) return entry.gloss;
   }
-  return best;
+  return '';
 }
