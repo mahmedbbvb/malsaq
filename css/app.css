@@ -667,6 +667,27 @@ html[dir="rtl"] .frame-box span:nth-child(4) { border-width: 0 0 3px 3px; border
   white-space: pre-wrap;
 }
 
+.code-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.code-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+.code-value {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--ink);
+}
+
 .src-line {
   display: flex;
   align-items: center;

@@ -305,14 +305,36 @@ function viewProduct(code) {
     if (token !== renderToken) return;
 
     if (!product.found) {
-      body.innerHTML = stateBlock(
-        'box',
-        t('product.notFoundTitle'),
-        t('product.notFound', { code: product.code }),
-        t('product.scanAgain'),
-        'data-again'
-      );
-      body.querySelector('[data-again]').addEventListener('click', () => { location.hash = '#/scan'; });
+      body.innerHTML = `
+        <div class="card pad">
+          <div class="state" style="padding:6px 0 14px">
+            ${icon('box')}
+            <strong>${esc(t('product.notFoundTitle'))}</strong>
+            <div>${esc(t('product.notFoundBody'))}</div>
+          </div>
+          <div class="code-box">
+            <span class="code-label">${esc(t('product.barcodeRead'))}</span>
+            <span class="code-value" dir="ltr">${esc(product.code)}</span>
+          </div>
+          <div class="row" style="margin-top:14px">
+            <a class="btn btn-primary" href="#/scan">${esc(t('product.scanAgain'))}</a>
+            <button type="button" class="btn btn-ghost" id="enterAnother">${esc(t('product.enterAnother'))}</button>
+          </div>
+          <div style="text-align:center;margin-top:14px">
+            <a class="link" href="https://world.openfoodfacts.org/product/${encodeURIComponent(product.code)}" target="_blank" rel="noopener noreferrer">
+              ${esc(t('product.addToOff'))}${icon('external')}
+            </a>
+          </div>
+        </div>
+      `;
+      const again = body.querySelector('#enterAnother');
+      again.addEventListener('click', () => {
+        location.hash = '#/scan';
+        setTimeout(() => {
+          const input = document.querySelector('#manualInput');
+          if (input) { input.focus(); input.select(); }
+        }, 60);
+      });
       return;
     }
 
